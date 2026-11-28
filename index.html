@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Villains’ Manifesto</title>
+<style>
+:root{color-scheme:dark;--ink:#f0dfbd;--gold:#c4a779;--edge:#775d47}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 32%,#452629,#201418 68%,#160f13);min-height:100svh;color:var(--ink);font:16px Georgia,serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px clamp(12px,4vw,48px);border-bottom:1px solid #d8b58530}
+h1{font-size:clamp(1rem,3.5vw,1.5rem);font-weight:normal;margin:0}
+button{font:inherit;color:inherit;background:#311e22;border:1px solid var(--edge);border-radius:5px;min-height:44px;padding:8px 13px;cursor:pointer}
+button:hover:not(:disabled){background:#542e34}
+button:focus-visible{outline:2px solid #f3cb8e;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+main{display:grid;justify-items:center;gap:14px;padding:18px 12px 24px}
+#book{--leaf:min(42vw,calc((100svh - 174px)*.707),570px);width:calc(var(--leaf)*2);height:calc(var(--leaf)/.707);position:relative;perspective:calc(var(--leaf)*3.4);touch-action:pan-y pinch-zoom}
+.page,.sheet,.face{position:absolute;top:0;width:var(--leaf);height:100%}
+.page,.face{display:grid;place-items:center;background:#ead8ae}
+.page{box-shadow:0 9px 28px #0009}
+.left{left:0}.right{right:0}
+img.art{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
+.sheet{z-index:2;transform-style:preserve-3d;pointer-events:none}
+.sheet.forward{right:0;transform-origin:left center}
+.sheet.backward{left:0;transform-origin:right center}
+.face{backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.strip{position:absolute;left:0;top:0;height:100%;transform-style:preserve-3d;transform-origin:left center}
+.strip .face{width:100%;overflow:hidden;display:block}
+.strip .art{position:absolute;top:0;max-width:none}
+.strip .face::after{content:"";position:absolute;inset:0;background:rgba(49,23,4,var(--shade));pointer-events:none}
+nav{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:.95rem}
+#status{font-variant-numeric:tabular-nums;min-width:76px;text-align:center;color:var(--gold)}
+dialog{background:#281a1e;color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:0;width:min(660px,calc(100% - 20px));max-height:calc(100dvh - 20px)}
+dialog::backdrop{background:#100a0de6}
+.dialog-bar{position:sticky;top:0;z-index:1;background:#281a1e;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 14px;border-bottom:1px solid var(--edge)}
+h2{margin:0;font-size:1.15rem;font-weight:normal}
+ol{margin:0;padding:16px 26px 24px 45px;line-height:1.7}
+li{padding:5px 0}
+#detail{width:min(1050px,calc(100% - 16px));overflow:hidden}
+#detail[open]{display:flex;flex-direction:column}
+#detail-tools{display:flex;gap:6px}
+#detail-scroll{overflow:auto;overscroll-behavior:contain}
+#detail-image{display:block;width:100%;height:auto}
+@media(max-width:720px){
+ #book{--leaf:calc((100vw - 24px)/2)}
+ header button{font-size:.85rem}
+}
+@media(min-width:721px) and (max-height:590px){
+ #book{--leaf:min(41vw,360px)}
+}
+</style>
+<header>
+<h1>The Villains’ Manifesto</h1>
+<button id="ten">Ten statements</button>
+</header>
+<main>
+<div id="book" aria-label="Illustrated book"></div>
+<nav aria-label="Book controls">
+<button id="prev">← Previous</button>
+<output id="status" aria-live="polite"></output>
+<button id="next">Next →</button>
+</nav>
+</main>
+<dialog id="statements" aria-labelledby="statements-title">
+<div class="dialog-bar"><h2 id="statements-title">Ten statements</h2><form method="dialog"><button>Close</button></form></div>
+<ol lang="zh-Hans">
+<li>每位反派都应获得为自己辩解的时间</li>
+<li>没有特别的原因，我们拒绝发出邪恶的笑声</li>
+<li>旁白并不总是可靠的证人，尤其是在我们出场前就已经使用了负面的形容词</li>
+<li>我们希望失败是由自己的行为造成的，而不是作者需要一个圆满的结局</li>
+<li>与众不同不代表危险</li>
+<li>不是所有冲突都需要刀剑来解决，谈判也是一种选择</li>
+<li>惩罚应当与过错相称，我们犯了错，不代表就应该遭受无限度的报复</li>
+<li>魔法是一种工具，不是一种罪行</li>
+<li>我们捍卫不讨人喜欢的权利，不是每个人都必须温柔可爱</li>
+<li>我们质疑，谁规定了善良应该是什么样子</li>
+</ol>
+</dialog>
+<dialog id="detail" aria-labelledby="detail-title">
+<div class="dialog-bar"><h2 id="detail-title">Page detail</h2>
+<div id="detail-tools">
+<button id="detail-prev" aria-label="Previous visible page">←</button>
+<button id="detail-next" aria-label="Next visible page">→</button>
+<button id="scale" aria-label="Toggle magnification" aria-pressed="false">2×</button>
+<form method="dialog"><button>Close</button></form>
+</div></div>
+<div id="detail-scroll" tabindex="0" aria-label="Scrollable enlarged artwork"><img id="detail-image" alt=""></div>
+</dialog>
+<script>
+const artwork = ["pages/1.png?v=aad5db4c3f20","pages/2.png?v=2a7fa02f5a79","pages/3.png?v=c29cfa1100b6","pages/4.png?v=6479865aaaaa","pages/5.png?v=3ad13766312f","pages/6.png?v=0eab4afbbc33","pages/7.png?v=7d64c649c92b","pages/8.png?v=4494ee383650","pages/9.png?v=58b86babbec8","pages/10.png?v=c291cd0d0618","pages/11.png?v=bab2be91adb9","pages/12.png?v=fa791612f84a","pages/13.png?v=5f61edc95acf","pages/14.png?v=7e2d25d76ff6","pages/15.png?v=348029f5d33b","pages/16.png?v=b7204110bff3","pages/17.png?v=a60c8d9bf14e","pages/18.png?v=ec3fe8be8c44","pages/19.png?v=1df1e2c598cb","pages/20.png?v=0e42fd10eab7","pages/21.png?v=b3e7ce32c13c","pages/22.png?v=6e9bf51e50c1"];
+const get = id => document.getElementById(id);
+const book = get('book');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const spreads = [[null,0]];
+for (let index = 1; index < artwork.length; index += 2) {
+  spreads.push([index, index + 1 < artwork.length ? index + 1 : null]);
+}
+let anchor = 0;
+let turning = null;
+let gesture = null;
+let detailPage = 0;
+const currentPosition = () => spreads.findIndex(pair => pair.includes(anchor));
+const visiblePages = () => spreads[currentPosition()].filter(index => index !== null);
+function art(index) {
+  const img = new Image();
+  img.src = artwork[index];
+  img.alt = index === 0 ? 'The Villains’ Manifesto cover' : 'Original artwork, page ' + (index + 1);
+  img.className = 'art';
+  img.draggable = false;
+  return img;
+}
+function addPage(index, side) {
+  if (index === null) return;
+  const page = document.createElement('div');
+  page.className = 'page ' + side;
+  page.append(art(index));
+  page.addEventListener('click', () => openDetail(index));
+  book.append(page);
+}
+function draw(pair) {
+  book.replaceChildren();
+  addPage(pair[0], 'left');
+  addPage(pair[1], 'right');
+}
+function render() {
+  const position = currentPosition();
+  draw(spreads[position]);
+  for (const index of spreads[position + 1] ?? []) {
+    if (index !== null) new Image().src = artwork[index];
+  }
+  const labels = visiblePages().map(index => index + 1);
+  get('status').textContent = labels.join('–') + ' / ' + artwork.length;
+  get('prev').disabled = position === 0;
+  get('next').disabled = position === spreads.length - 1;
+}
+async function turn(direction) {
+  const position = currentPosition();
+  const target = spreads[position + direction];
+  if (turning || !target) return;
+  const from = spreads[position];
+  const forward = direction === 1;
+  const left = forward ? from[0] : target[0];
+  const right = forward ? target[1] : from[1];
+  anchor = target.find(index => index !== null);
+  if (reducedMotion.matches) {
+    render();
+    return;
+  }
+  draw([left,right]);
+  const sheet = document.createElement('div');
+  sheet.className = 'sheet ' + (forward ? 'forward' : 'backward');
+  sheet.setAttribute('aria-hidden','true');
+  const faces = forward ? [from[1],target[0]] : [from[0],target[1]];
+  book.append(sheet);
+  const width = sheet.getBoundingClientRect().width;
+  const count = 24;
+  const segment = width / count;
+  const hinge = forward ? 0 : width;
+  const isCover = from[1] === 0 || anchor === 0;
+  const frames = Array.from({length: 37}, (_, frame) => {
+    const time = frame / 36;
+    const progress = time * time * (3 - 2 * time);
+    const bend = isCover ? 0 : Math.sin(Math.PI * progress);
+    const poses = [];
+    let x = hinge;
+    let z = 0;
+    for (let step = 0; step < count; step++) {
+      const index = forward ? step : count - 1 - step;
+      const distance = (step + .5) / count;
+      const angle = -direction * (Math.PI * progress + .82 * bend * (distance - .32));
+      const dx = segment * Math.cos(angle);
+      const dz = -segment * Math.sin(angle);
+      if (!forward) {
+        x -= dx;
+        z -= dz;
+      }
+      poses[index] = {
+        transform: 'translate3d(' + x + 'px,0,' + z + 'px) rotateY(' + angle + 'rad)',
+        offset: time
+      };
+      if (forward) {
+        x += dx;
+        z += dz;
+      }
+    }
+    return poses;
+  });
+  const timing = {duration: 820, fill:'forwards'};
+  for (let index = 0; index < count; index++) {
+    const strip = document.createElement('div');
+    strip.className = 'strip';
+    strip.style.width = (segment + .42) + 'px';
+    faces.forEach((page, side) => {
+      const face = document.createElement('div');
+      face.className = side ? 'face back' : 'face';
+      const img = art(page);
+      const column = side ? count - 1 - index : index;
+      img.style.width = width + 'px';
+      img.style.left = -(segment * column) + 'px';
+      face.style.setProperty('--shade', String(.06 + .24 * (1 - index / count)));
+      face.append(img);
+      strip.append(face);
+    });
+    sheet.append(strip);
+    strip.animate(frames.map(poses => poses[index]), timing);
+  }
+  const animation = sheet.animate([{opacity:1},{opacity:1}], timing);
+  turning = animation;
+  try { await animation.finished; } catch { /* Layout changed mid-turn. */ }
+  if (turning === animation) {
+    turning = null;
+    render();
+  }
+}
+function showDetail(index) {
+  detailPage = index;
+  const image = get('detail-image');
+  image.src = artwork[index];
+  image.alt = 'Original artwork, page ' + (index + 1);
+  get('detail-title').textContent = 'Page ' + (index + 1);
+  const pages = visiblePages();
+  get('detail-prev').disabled = index === pages[0];
+  get('detail-next').disabled = index === pages.at(-1);
+  get('detail-scroll').scrollTo(0,0);
+}
+function openDetail(index) {
+  if (turning) return;
+  get('scale').setAttribute('aria-pressed','false');
+  get('detail-image').style.width = '100%';
+  showDetail(index);
+  get('detail').showModal();
+}
+get('detail-prev').onclick = () => showDetail(detailPage - 1);
+get('detail-next').onclick = () => showDetail(detailPage + 1);
+get('scale').onclick = event => {
+  const zoom = event.currentTarget.getAttribute('aria-pressed') !== 'true';
+  event.currentTarget.setAttribute('aria-pressed',String(zoom));
+  get('detail-image').style.width = zoom ? '200%' : '100%';
+};
+get('ten').onclick = () => get('statements').showModal();
+get('prev').onclick = () => turn(-1);
+get('next').onclick = () => turn(1);
+document.addEventListener('keydown', event => {
+  if (document.querySelector('dialog[open]') || event.altKey || event.metaKey || event.ctrlKey) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    turn(event.key === 'ArrowRight' ? 1 : -1);
+  }
+});
+book.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'touch' && event.isPrimary) {
+    gesture = {x:event.clientX,y:event.clientY,id:event.pointerId};
+  }
+});
+book.addEventListener('pointercancel', () => {gesture = null;});
+book.addEventListener('pointerup', event => {
+  if (!gesture || gesture.id !== event.pointerId) return;
+  const dx = event.clientX - gesture.x;
+  const dy = event.clientY - gesture.y;
+  gesture = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1);
+});
+render();
+</script>
+</html>
